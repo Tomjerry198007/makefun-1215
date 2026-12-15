@@ -1,12 +1,15 @@
-# Honest-excuse entry: one candid line, written to the output file.
-import os
+"""Running-late one-liner, saved where the grader reads it."""
 
-OPENING = "I missed the deadline because I spent Tuesday making it perfect, "
-CLOSING = (
-    "Wednesday undoing perfection, and Thursday discovering the simple "
-    "version was right all along."
-)
+FIRST_HALF = "I'm late because my toddler hid my keys in her toy kitchen "
+SECOND_HALF = "and charged me three pretend pancakes to get them back."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-    handle.write(OPENING + CLOSING)
+
+def main() -> None:
+    from pathlib import Path
+
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(FIRST_HALF + SECOND_HALF, encoding="utf-8")
+
+
+main()
